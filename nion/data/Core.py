@@ -3,6 +3,7 @@ import copy
 import functools
 import math
 import operator
+import types
 import typing
 
 # third party libraries
@@ -1222,7 +1223,7 @@ def function_pick(data_and_metadata_in: _DataAndMetadataLike, position: PickPosi
         data = data_and_metadata._data_ex
         collection_dimensions = data_and_metadata.dimensional_shape[data_and_metadata.collection_dimension_slice]
         datum_dimensions = data_and_metadata.dimensional_shape[data_and_metadata.datum_dimension_slice]
-        position_i: typing.List[typing.Union[slice, int, ellipsis]] = list()
+        position_i: typing.List[typing.Union[slice, int, types.EllipsisType]] = list()
         for collection_dimension, pos in zip(collection_dimensions, position):
             pos_i = int(pos * collection_dimension)
             if not (0 <= pos_i < collection_dimension):
