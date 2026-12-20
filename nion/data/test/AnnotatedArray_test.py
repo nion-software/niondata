@@ -222,6 +222,15 @@ class TestAnnotatedArray(unittest.TestCase):
             self.assertEqual((2, 3), result.shape)
             numpy.testing.assert_array_equal(result, numpy.arange(6, dtype=numpy.float32).reshape(2, 3))
 
+    def test_annotated_array_data_returns_indexed_part(self) -> None:
+        buf = io.BytesIO()
+        with h5py.File(buf, "w") as f:
+            ds = f.create_dataset("data", data=numpy.arange(6, dtype=numpy.float32).reshape(2, 3))
+            group = annotated_array.AxisGroup.from_2d_size((2, 3))
+            annotated = annotated_array.AnnotatedArray(ds, annotated_array.ArrayDescriptor((group,)))
+            # read one row of the dataset through the data of the annotated array.
+            numpy.testing.assert_array_equal(numpy.arange(3, 6, dtype=numpy.float32), annotated.data[1])
+
     def test_from_data_and_metadata_covers_sequence_collection_and_datum_variations(self) -> None:
         def flatten_affine_calibrations(array_value: annotated_array.AnnotatedArray) -> tuple[annotated_array.AffineCalibration, ...]:
             calibrations = list[annotated_array.AffineCalibration]()
