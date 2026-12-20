@@ -429,6 +429,10 @@ class ArrayProtocol(typing.Protocol):
 
     def __array__(self, dtype: typing.Any = None, /, *, copy: bool | None = None) -> numpy.typing.NDArray[typing.Any]: ...
 
+    # read the part of the data which key indexes. the key and the result are typed Any, since a key may be an integer, a
+    # slice, an ellipsis or a tuple of them, and the result may be an array or a scalar, as numpy types its own indexing.
+    def __getitem__(self, key: typing.Any, /) -> typing.Any: ...
+
 
 @dataclasses.dataclass
 class AnnotatedArray:
